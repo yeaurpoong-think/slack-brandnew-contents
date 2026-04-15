@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slack 완전 가이드</title>
+<link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --aubergine: #3F0E40;
+  --purple:    #4A154B;
+  --accent:    #ECB22E;
+  --green:     #2EB67D;
+  --blue:      #36C5F0;
+  --pink:      #E01E5A;
+  --bg:        #F7F4FC;
+  --surface:   #FFFFFF;
+  --border:    #EAE5F4;
+  --text1:     #1a1030;
+  --text2:     #5c5478;
+  --text3:     #9a93b8;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+  background: var(--bg);
+  color: var(--text1);
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(63,14,64,0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  height: 52px;
+}
+.nav-logo {
+  font-size: 14px;
+  font-weight: 800;
+  color: #fff;
+  margin-right: 32px;
+  flex-shrink: 0;
+  letter-spacing: -0.02em;
+}
+.nav-logo span { color: var(--accent); }
+.nav-links {
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-links::-webkit-scrollbar { display: none; }
+.nav-link {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.55);
+  padding: 6px 14px;
+  border-radius: 100px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.18s;
+}
+.nav-link:hover { color: #fff; background: rgba(255,255,255,0.1); }
+.nav-link.active { color: var(--aubergine); background: var(--accent); font-weight: 700; }
+
+/* ── HERO ── */
+.hero {
+  background: var(--aubergine);
+  padding: 80px 40px 72px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.orb1 { width:380px;height:380px;top:-120px;right:-80px;background:rgba(236,178,46,0.1); }
+.orb2 { width:240px;height:240px;bottom:-100px;left:10%;background:rgba(54,197,240,0.07); }
+.orb3 { width:160px;height:160px;top:30%;left:55%;background:rgba(46,182,125,0.06); }
+
+.hero-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid rgba(236,178,46,0.35);
+  padding: 5px 14px;
+  border-radius: 100px;
+  margin-bottom: 24px;
+}
+.hero h1 {
+  font-size: clamp(30px,5.5vw,52px);
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  margin-bottom: 18px;
+}
+.hero h1 em { color: var(--accent); font-style: normal; }
+.hero p {
+  font-size: 16px;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.75;
+  max-width: 540px;
+  margin-bottom: 40px;
+}
+.hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.hero-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 100px;
+  background: rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.8);
+  border: 1px solid rgba(255,255,255,0.12);
+  text-decoration: none;
+  transition: all 0.18s;
+}
+.hero-chip:hover { background: rgba(255,255,255,0.15); color:#fff; }
+.chip-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+}
+
+/* ── WRAPPER ── */
+.wrapper {
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ── SECTION BLOCK ── */
+.chapter {
+  padding: 72px 0 0;
+}
+.chapter-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  margin-bottom: 36px;
+}
+.chapter-num {
+  width: 44px; height: 44px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; font-weight: 800;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+.cn1 { background:#f0e8f0; color:var(--purple); }
+.cn2 { background:#fef5e0; color:#9a6800; }
+.cn3 { background:#e0f5fc; color:#0a6080; }
+.cn4 { background:#e4f8f0; color:#0b5c3a; }
+
+.chapter-title-block {}
+.chapter-label {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--text3);
+  margin-bottom: 4px;
+}
+.chapter-title {
+  font-size: clamp(20px,3vw,26px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.chapter-sub {
+  font-size: 14px;
+  color: var(--text2);
+  margin-top: 6px;
+  line-height: 1.65;
+}
+
+/* ── CARD BASE ── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+/* ── BASIC FEATURES ── */
+.feat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+.feat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px;
+  transition: transform 0.18s, box-shadow 0.18s;
+  cursor: default;
+}
+.feat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 36px rgba(74,21,75,0.09);
+}
+.feat-icon {
+  width: 44px; height: 44px;
+  border-radius: 13px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  margin-bottom: 14px;
+}
+.fi-purple { background: #f0e8f0; }
+.fi-teal   { background: #e1f5ee; }
+.fi-blue   { background: #e0f5fc; }
+.fi-amber  { background: #fef5e0; }
+.fi-coral  { background: #fde8ef; }
+.fi-green  { background: #e4f8f0; }
+
+.feat-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+.feat-card p  { font-size: 13px; color: var(--text2); line-height: 1.65; }
+.feat-badge {
+  display: inline-block;
+  font-size: 10px; font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 100px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+.badge-key  { background:#e1f5ee; color:#085041; }
+.badge-tip  { background:#fef5e0; color:#7c5200; }
+
+.feat-detail {
+  background: #faf8ff;
+  border-top: 1px solid var(--border);
+  padding: 10px 14px;
+  margin: 12px -24px -24px;
+  font-size: 12px;
+  color: var(--text3);
+  line-height: 1.6;
+}
+.feat-detail b { color: var(--text2); font-weight: 600; }
+
+/* ── NOTIFICATION TABLE ── */
+.notif-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.notif-table th {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--text3);
+  padding: 12px 20px;
+  text-align: left;
+  background: #faf8ff;
+  border-bottom: 1px solid var(--border);
+}
+.notif-table td {
+  padding: 14px 20px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.notif-table tr:last-child td { border-bottom: none; }
+.notif-table tr:hover td { background: #fdfcff; }
+.td-situation { font-weight: 600; color: var(--text1); }
+.td-desc { color: var(--text2); line-height: 1.6; }
+.td-note { font-size: 11px; color: var(--text3); margin-top: 3px; }
+
+.pill {
+  display: inline-block;
+  font-size: 10px; font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 100px;
+  white-space: nowrap;
+}
+.pill-on   { background:#e1f5ee; color:#085041; }
+.pill-cond { background:#fef5e0; color:#7c5200; }
+.pill-off  { background:#f1efe8; color:#5f5e5a; }
+
+.highlight-row td { background: #fffbf0 !important; }
+
+/* ── RECENTS ── */
+.recents-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+.recent-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 22px;
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+.recent-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 36px rgba(74,21,75,0.08);
+}
+.recent-num {
+  font-size: 28px; font-weight: 800;
+  color: var(--border);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+.recent-icon {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+.recent-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+.recent-card p  { font-size: 12px; color: var(--text2); line-height: 1.6; }
+.recent-path {
+  display: inline-block;
+  font-size: 11px; font-weight: 600;
+  color: var(--purple);
+  background: #f0e8f0;
+  border-radius: 6px;
+  padding: 4px 8px;
+  margin-top: 8px;
+}
+.platform-tag {
+  display: inline-block;
+  font-size: 10px; font-weight: 600;
+  padding: 2px 7px; border-radius: 100px;
+  margin-left: 4px; vertical-align: middle;
+}
+.pt-both { background:#eeedfe; color:#3c3489; }
+.pt-desk { background:#e0f5fc; color:#0a6080; }
+
+/* ── SECTION GUIDE (STEPS) ── */
+.step-list { display: flex; flex-direction: column; gap: 14px; }
+.step-row {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 20px;
+  align-items: start;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px 24px 24px 20px;
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+.step-row:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(74,21,75,0.08);
+}
+.step-n {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 800;
+  flex-shrink: 0;
+}
+.sn1{background:#f0e8f0;color:var(--purple);}
+.sn2{background:#fef5e0;color:#9a6800;}
+.sn3{background:#e4f8f0;color:#0b5c3a;}
+.sn4{background:#e0f5fc;color:#0a6080;}
+.sn5{background:#fde8ef;color:#8c0a30;}
+
+.step-body h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+.step-body p  { font-size: 13px; color: var(--text2); line-height: 1.7; }
+.step-path-tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: #f3eef8; border-radius: 8px;
+  padding: 5px 10px; margin-top: 10px;
+  font-size: 11px; font-weight: 600;
+  color: var(--purple);
+}
+.step-path-tag span { color: var(--text3); font-weight: 400; }
+.tip-box {
+  display: flex; align-items: flex-start; gap: 7px;
+  background: #fffbea;
+  border: 1px solid #fde68a;
+  border-radius: 10px;
+  padding: 9px 12px;
+  margin-top: 10px;
+  font-size: 12px; color: #7c5200;
+  line-height: 1.6;
+}
+
+/* ── MOCKUP ── */
+.mockup-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 14px;
+}
+.mac-bar {
+  background: var(--aubergine);
+  padding: 12px 18px;
+  display: flex; align-items: center; gap: 10px;
+}
+.mac-dots { display: flex; gap: 6px; }
+.mac-dots span { width:12px;height:12px;border-radius:50%; }
+.d-red{background:#FF5F57;} .d-yel{background:#FEBC2E;} .d-grn{background:#28C840;}
+.mac-label { font-size: 12px; color: rgba(255,255,255,0.4); margin-left: 4px; }
+.mockup-body { display: flex; min-height: 360px; }
+.sidebar-mock {
+  width: 210px;
+  background: var(--purple);
+  padding: 14px 0;
+  flex-shrink: 0;
+}
+.ws-row { padding: 0 14px 12px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 8px; }
+.ws-name { font-size: 13px; font-weight: 700; color:#fff; }
+.ws-dot  { font-size: 11px; color: rgba(255,255,255,0.45); margin-top: 2px; }
+.s-section { margin-bottom: 2px; }
+.s-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 3px 14px;
+  font-size: 11px; font-weight: 700;
+  color: rgba(255,255,255,0.65);
+}
+.s-add { color: rgba(255,255,255,0.35); font-size:15px; line-height:1; }
+.s-item {
+  display: flex; align-items: center; gap: 7px;
+  padding: 3px 14px 3px 22px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.6);
+  margin: 0 4px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.s-item:hover, .s-item.on { background: rgba(255,255,255,0.14); color: #fff; }
+.s-item.on { font-weight: 600; }
+.s-dot { width:5px;height:5px;border-radius:50%;flex-shrink:0; }
+.s-badge {
+  margin-left: auto;
+  background: var(--pink); color: #fff;
+  font-size: 9px; font-weight: 700;
+  padding: 1px 5px; border-radius: 100px;
+}
+.s-hl { position:relative; }
+.s-hl::before {
+  content:''; position:absolute; left:0;top:0;bottom:0;
+  width:3px; background:var(--accent); border-radius:0 2px 2px 0;
+}
+.mock-content {
+  flex:1; padding:28px;
+  background:#fff;
+  display:flex; align-items:center; justify-content:center;
+  flex-direction:column; gap:8px; text-align:center;
+}
+.mock-content .e { font-size:36px; }
+.mock-content p { font-size:12px; color:var(--text3); line-height:1.5; }
+
+/* ── EXAMPLE GRID ── */
+.ex-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.ex-card {
+  border-radius: 16px; padding: 20px;
+  border: 1px solid transparent;
+}
+.ex-card h5 {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.07em;
+  margin-bottom: 10px;
+}
+.ex1{background:#f5eef8;border-color:#dfc8e2;} .ex1 h5{color:var(--purple);}
+.ex2{background:#e8f4fe;border-color:#b8d8f8;} .ex2 h5{color:#185fa5;}
+.ex3{background:#e4f8f0;border-color:#a8e4cc;} .ex3 h5{color:#0b5c3a;}
+.ex4{background:#fef7e0;border-color:#fde68a;} .ex4 h5{color:#7c5200;}
+.ex-item { font-size: 12px; color: var(--text2); padding: 2px 0; }
+.ex-item::before { content:'# '; opacity:.4; font-weight:700; font-size:11px; }
+
+/* ── TIPS GRID ── */
+.tips-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.tip-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+}
+.tip-em { font-size: 22px; margin-bottom: 10px; }
+.tip-card h4 { font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+.tip-card p  { font-size: 12px; color: var(--text2); line-height: 1.6; }
+
+/* ── DIVIDER ── */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border) 20%, var(--border) 80%, transparent);
+  margin: 72px 0 0;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--aubergine);
+  padding: 36px 40px;
+  text-align: center;
+  margin-top: 80px;
+}
+footer p { font-size: 13px; color: rgba(255,255,255,0.4); line-height: 1.8; }
+footer strong { color: rgba(255,255,255,0.7); }
+
+/* ── SCROLL ANIM ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:640px){
+  nav { padding: 0 16px; }
+  .hero { padding: 56px 20px 48px; }
+  .wrapper { padding: 0 16px; }
+  .step-row { grid-template-columns: 44px 1fr; gap: 14px; }
+  .mockup-body { flex-direction: column; }
+  .sidebar-mock { width: 100%; }
+  .recents-interactive { grid-template-columns: 1fr !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Slack <span>가이드</span></div>
+  <div class="nav-links">
+    <a class="nav-link" href="#basics">기본 기능</a>
+    <a class="nav-link" href="#notifications">알림 규칙</a>
+    <a class="nav-link" href="#recents">최신 내용</a>
+
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="hero-orb orb3"></div>
+  <div class="hero-inner">
+    <div class="hero-tag">✦ 온보딩 가이드</div>
+    <h1>Slack, 이렇게 쓰면<br><em>훨씬 편해요</em></h1>
+    <p>채널, 알림, 최신 내용 확인, 사이드바 정리까지 — 처음 Slack을 쓰는 분들이 꼭 알아야 할 것만 골랐어요.</p>
+    <div class="hero-chips">
+      <a class="hero-chip" href="#basics"><span class="chip-dot" style="background:#ECB22E"></span>기본 기능</a>
+      <a class="hero-chip" href="#notifications"><span class="chip-dot" style="background:#E01E5A"></span>알림 규칙</a>
+      <a class="hero-chip" href="#recents"><span class="chip-dot" style="background:#36C5F0"></span>최신 내용 보기</a>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══ 1. 기본 기능 ══ -->
+<div class="wrapper">
+  <div class="chapter reveal" id="basics">
+    <div class="chapter-header">
+      <div class="chapter-num cn1">01</div>
+      <div class="chapter-title-block">
+        <div class="chapter-label">Basic</div>
+        <div class="chapter-title">Slack 기본 기능 가이드</div>
+        <div class="chapter-sub">메시지 보내기부터 알림 설정까지, 매일 쓰는 핵심 기능이에요.</div>
+      </div>
+    </div>
+
+    <div class="feat-grid">
+      <div class="feat-card reveal">
+        <div class="feat-icon fi-purple">🔣</div>
+        <h3>채널 (Channel)</h3>
+        <p>주제별 대화방이에요. <b>#general</b>, <b>#random</b> 처럼 팀 전체가 보는 게시판이에요.</p>
+        <div class="feat-detail">공개(Public) / 비공개(Private) 설정 가능 · 채널명은 소문자 + 하이픈(-) 권장</div>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon fi-teal">✉️</div>
+        <h3>다이렉트 메시지 (DM)</h3>
+        <p>1:1 또는 소그룹 비공개 대화예요. 최대 <b>9명</b>까지 그룹 DM이 가능해요.</p>
+        <div class="feat-detail">왼쪽 사이드바 → "다이렉트 메시지" 클릭해서 시작</div>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon fi-blue">↩️</div>
+        <h3>스레드 (Thread) <span class="feat-badge badge-key">핵심</span></h3>
+        <p>메시지에 마우스를 올리면 나오는 <b>"답글 달기"</b>로 대화를 묶어요. 채널이 깔끔해져요.</p>
+        <div class="feat-detail">긴 논의 · 피드백 · 질문-답변은 모두 스레드로!</div>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon fi-amber">@</div>
+        <h3>멘션 (@mention)</h3>
+        <p><b>@이름</b>으로 특정인, <b>@channel</b>로 전체, <b>@here</b>로 접속 중인 멤버에게 알림을 보내요.</p>
+        <div class="feat-detail">꼭 필요할 때만 쓰는 게 에티켓 · @channel은 신중하게!</div>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon fi-coral">👍</div>
+        <h3>이모지 반응 <span class="feat-badge badge-tip">자주 씀</span></h3>
+        <p>메시지에 마우스를 올려 이모지 아이콘 클릭. <b>"확인했어요"</b>를 말 대신 👍로 전달해요.</p>
+        <div class="feat-detail">채널 알림 없이 조용히 반응 가능 · 대화 줄이는 꿀팁</div>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon fi-green">🔖</div>
+        <h3>나중에 보기 (저장)</h3>
+        <p>메시지에 마우스 올리기 → 북마크 아이콘 클릭. <b>왼쪽 사이드바 → 나중에 보기</b>에서 모아봐요.</p>
+        <div class="feat-detail">상태는 프로필 사진 클릭 → "상태 업데이트" 에서 설정</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ══ 2. 알림 ══ -->
+  <div class="chapter reveal" id="notifications">
+    <div class="chapter-header">
+      <div class="chapter-num cn2">02</div>
+      <div class="chapter-title-block">
+        <div class="chapter-label">Notifications</div>
+        <div class="chapter-title">알림, 언제 오고 언제 안 올까요?</div>
+        <div class="chapter-sub">가장 많이 헷갈리는 알림 규칙을 한 번에 정리했어요.</div>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <table class="notif-table">
+        <thead>
+          <tr>
+            <th style="width:100px">알림 여부</th>
+            <th>상황</th>
+            <th>설명</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="pill pill-on">알림</span></td>
+            <td class="td-situation">나를 @멘션한 메시지</td>
+            <td class="td-desc">누군가 @내이름 으로 직접 호출할 때</td>
+          </tr>
+          <tr>
+            <td><span class="pill pill-on">알림</span></td>
+            <td class="td-situation">@channel / @here</td>
+            <td class="td-desc">채널 전체 또는 현재 접속자에게 보내는 단체 알림</td>
+          </tr>
+          <tr>
+            <td><span class="pill pill-on">알림</span></td>
+            <td class="td-situation">내가 보낸 스레드에 답글</td>
+            <td class="td-desc">내가 직접 작성한 메시지의 스레드에 새 답글이 달릴 때</td>
+          </tr>
+          <tr class="highlight-row">
+            <td><span class="pill pill-on">알림</span></td>
+            <td class="td-situation">⭐ 나를 태그한 글에 달린 댓글</td>
+            <td class="td-desc">
+              누가 @내이름 을 쓴 순간 나는 그 스레드의 "참여자"가 돼요.<br>이후 그 스레드에 답글이 달리면 <b>알림이 와요.</b>
+              <div class="td-note">단, 스레드 알림을 수동으로 끈 경우는 오지 않아요</div>
+            </td>
+          </tr>
+          <tr>
+            <td><span class="pill pill-on">알림</span></td>
+            <td class="td-situation">내가 참여한 스레드에 답글</td>
+            <td class="td-desc">한 번이라도 답글을 달았던 스레드에 새 글이 올 때</td>
+          </tr>
+          <tr>
+            <td><span class="pill pill-on">알림</span></td>
+            <td class="td-situation">DM</td>
+            <td class="td-desc">나에게 직접 보내는 1:1 또는 그룹 DM</td>
+          </tr>
+          <tr>
+            <td><span class="pill pill-cond">조건부</span></td>
+            <td class="td-situation">채널 일반 메시지</td>
+            <td class="td-desc">채널 알림을 "모든 새 메시지"로 설정한 경우에만 알림. 기본값은 멘션만.</td>
+          </tr>
+          <tr>
+            <td><span class="pill pill-off">알림 없음</span></td>
+            <td class="td-situation">내가 참여 안 한 스레드</td>
+            <td class="td-desc">채널 내 다른 사람들 스레드 대화는 알림 없음</td>
+          </tr>
+          <tr>
+            <td><span class="pill pill-off">알림 없음</span></td>
+            <td class="td-situation">이모지 반응 👍</td>
+            <td class="td-desc">내 메시지에 이모지가 달려도 기본적으로 알림 없음</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tips-row" style="margin-top:14px;">
+      <div class="tip-card reveal">
+        <div class="tip-em">🔔</div>
+        <h4>채널별 알림 따로 설정</h4>
+        <p>채널 이름 클릭 → <b>알림 설정</b>에서 이 채널만 "모든 메시지"로 바꿀 수 있어요.</p>
+      </div>
+      <div class="tip-card reveal">
+        <div class="tip-em">🌙</div>
+        <h4>방해 금지 시간 설정</h4>
+        <p>프로필 사진 → 환경설정 → 알림에서 <b>Do Not Disturb</b> 시간을 설정해 두세요.</p>
+      </div>
+      <div class="tip-card reveal">
+        <div class="tip-em">🔕</div>
+        <h4>스레드 알림 끄기</h4>
+        <p>스레드 메시지 위에 마우스 올리기 → <b>알림 끄기</b>로 특정 스레드만 음소거 가능.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 3. 최신 내용 ══ -->
+  <div class="chapter reveal" id="recents" style="padding-bottom:80px;">
+    <div class="chapter-header">
+      <div class="chapter-num cn3">03</div>
+      <div class="chapter-title-block">
+        <div class="chapter-label">Recents</div>
+        <div class="chapter-title">최신 내용 빠르게 따라잡기</div>
+        <div class="chapter-sub">Slack 사이드바에서 어디를 눌러야 하는지, 직접 짚어드릴게요.</div>
+      </div>
+    </div>
+
+    <!-- 인터랙티브 목업 + 설명 레이아웃 -->
+    <div style="display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:start;" class="recents-interactive reveal">
+
+      <!-- 왼쪽: Slack 사이드바 목업 -->
+      <div>
+        <div style="background:var(--aubergine);border-radius:16px 16px 0 0;padding:10px 14px;display:flex;align-items:center;gap:8px;">
+          <div style="display:flex;gap:5px;">
+            <span style="width:10px;height:10px;border-radius:50%;background:#FF5F57;display:block;"></span>
+            <span style="width:10px;height:10px;border-radius:50%;background:#FEBC2E;display:block;"></span>
+            <span style="width:10px;height:10px;border-radius:50%;background:#28C840;display:block;"></span>
+          </div>
+          <span style="font-size:11px;color:rgba(255,255,255,0.35);margin-left:4px;">사이드바</span>
+        </div>
+        <div style="background:var(--purple);border-radius:0 0 16px 16px;padding:12px 0 16px;overflow:hidden;">
+
+          <!-- 워크스페이스 -->
+          <div style="padding:0 14px 12px;border-bottom:1px solid rgba(255,255,255,0.1);margin-bottom:10px;">
+            <div style="font-size:13px;font-weight:700;color:#fff;">SRbiotek</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.4);margin-top:2px;">🟢 김석원</div>
+          </div>
+
+          <!-- 홈 -->
+          <div class="sb-item" id="sb-home" onclick="selectItem('home')" style="display:flex;align-items:center;gap:8px;padding:6px 14px;cursor:pointer;transition:background 0.15s;border-radius:0;">
+            <span style="font-size:15px;width:20px;text-align:center;">🏠</span>
+            <span style="font-size:13px;color:rgba(255,255,255,0.75);">홈</span>
+          </div>
+
+          <!-- DM -->
+          <div class="sb-item" id="sb-dm" onclick="selectItem('dm')" style="display:flex;align-items:center;gap:8px;padding:6px 14px;cursor:pointer;transition:background 0.15s;border-radius:0;">
+            <span style="font-size:15px;width:20px;text-align:center;">✉️</span>
+            <span style="font-size:13px;color:rgba(255,255,255,0.75);">다이렉트 메시지</span>
+          </div>
+
+          <!-- 멘션 & 반응 -->
+          <div class="sb-item" id="sb-mention" onclick="selectItem('mention')" style="display:flex;align-items:center;gap:8px;padding:6px 14px;cursor:pointer;transition:background 0.15s;border-radius:0;position:relative;">
+            <span style="font-size:15px;width:20px;text-align:center;font-weight:700;color:rgba(255,255,255,0.75);">@</span>
+            <span style="font-size:13px;color:rgba(255,255,255,0.75);">멘션 & 반응</span>
+            <span style="margin-left:auto;background:#E01E5A;color:#fff;font-size:9px;font-weight:700;padding:1px 6px;border-radius:100px;">5</span>
+          </div>
+
+          <!-- 스레드 -->
+          <div class="sb-item" id="sb-thread" onclick="selectItem('thread')" style="display:flex;align-items:center;gap:8px;padding:6px 14px;cursor:pointer;transition:background 0.15s;border-radius:0;">
+            <span style="font-size:15px;width:20px;text-align:center;">↩️</span>
+            <span style="font-size:13px;color:rgba(255,255,255,0.75);">스레드</span>
+          </div>
+
+          <div style="height:1px;background:rgba(255,255,255,0.08);margin:8px 0;"></div>
+
+          <!-- 읽지 않은 메시지 -->
+          <div class="sb-item" id="sb-unread" onclick="selectItem('unread')" style="display:flex;align-items:center;gap:8px;padding:6px 14px;cursor:pointer;transition:background 0.15s;border-radius:0;">
+            <span style="font-size:15px;width:20px;text-align:center;">●</span>
+            <span style="font-size:13px;color:rgba(255,255,255,0.75);">읽지 않은 메시지</span>
+          </div>
+
+          <div style="height:1px;background:rgba(255,255,255,0.08);margin:8px 0;"></div>
+
+          <!-- 채널 목록 (읽지않음 표시용) -->
+          <div style="padding:2px 14px 4px;">
+            <div style="font-size:10px;font-weight:700;color:rgba(255,255,255,0.35);letter-spacing:0.08em;margin-bottom:4px;">채널</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:7px;padding:4px 14px 4px 22px;font-size:12px;color:#fff;font-weight:700;">
+            <span style="width:5px;height:5px;border-radius:50%;background:var(--accent);flex-shrink:0;"></span>general
+            <span style="margin-left:auto;background:#E01E5A;color:#fff;font-size:9px;font-weight:700;padding:1px 5px;border-radius:100px;">3</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:7px;padding:4px 14px 4px 22px;font-size:12px;color:rgba(255,255,255,0.55);">
+            <span style="width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,0.25);flex-shrink:0;"></span>마케팅팀
+          </div>
+          <div style="display:flex;align-items:center;gap:7px;padding:4px 14px 4px 22px;font-size:12px;color:#fff;font-weight:700;">
+            <span style="width:5px;height:5px;border-radius:50%;background:var(--green);flex-shrink:0;"></span>디자인-피드백
+            <span style="margin-left:auto;background:#E01E5A;color:#fff;font-size:9px;font-weight:700;padding:1px 5px;border-radius:100px;">2</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:7px;padding:4px 14px 4px 22px;font-size:12px;color:rgba(255,255,255,0.55);">
+            <span style="width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,0.25);flex-shrink:0;"></span>random
+          </div>
+        </div>
+        <p style="font-size:11px;color:var(--text3);text-align:center;margin-top:10px;">항목을 클릭해보세요</p>
+      </div>
+
+      <!-- 오른쪽: 설명 패널 -->
+      <div id="recents-panel" style="position:sticky;top:70px;">
+
+        <!-- 기본 안내 -->
+        <div id="panel-default" class="r-panel" style="background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:32px;text-align:center;">
+          <div style="font-size:40px;margin-bottom:16px;">👈</div>
+          <p style="font-size:15px;font-weight:700;margin-bottom:8px;">왼쪽 항목을 클릭하면<br>위치와 사용법을 알려드려요</p>
+          <p style="font-size:13px;color:var(--text2);line-height:1.7;">Slack 사이드바에서<br>최신 내용을 확인하는 방법은 총 4가지예요.</p>
+        </div>
+
+        <!-- 홈 -->
+        <div id="panel-home" class="r-panel" style="display:none;background:var(--surface);border:1px solid var(--border);border-radius:20px;overflow:hidden;">
+          <div style="background:#f0e8f0;padding:20px 24px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:14px;">
+            <div style="width:44px;height:44px;border-radius:13px;background:var(--purple);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">🏠</div>
+            <div>
+              <div style="font-size:16px;font-weight:800;color:var(--purple);">홈 탭</div>
+              <div style="font-size:12px;color:var(--text2);margin-top:2px;">사이드바 최상단 · 앱 + 모바일</div>
+            </div>
+            <span style="margin-left:auto;font-size:11px;font-weight:700;padding:3px 10px;border-radius:100px;background:#eeedfe;color:#3c3489;">앱 + 모바일</span>
+          </div>
+          <div style="padding:22px 24px;">
+            <div style="font-size:14px;font-weight:700;margin-bottom:10px;">어떤 내용이 보이나요?</div>
+            <p style="font-size:13px;color:var(--text2);line-height:1.75;margin-bottom:16px;">나와 관련된 <b>멘션, 답글, 이모지 반응</b>이 시간순으로 모여요. 오늘 Slack에서 내 이름이 얼마나 언급됐는지 한눈에 볼 수 있어요.</p>
+            <div style="background:#faf8ff;border-radius:12px;padding:14px 16px;">
+              <div style="font-size:12px;font-weight:700;color:var(--text3);margin-bottom:8px;letter-spacing:0.05em;">📍 찾는 방법</div>
+              <div style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--purple);">
+                <span>사이드바 맨 위</span>
+                <span style="color:var(--text3);">→</span>
+                <span>🏠 홈 아이콘 클릭</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DM -->
+        <div id="panel-dm" class="r-panel" style="display:none;background:var(--surface);border:1px solid var(--border);border-radius:20px;overflow:hidden;">
+          <div style="background:#e1f5ee;padding:20px 24px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:14px;">
+            <div style="width:44px;height:44px;border-radius:13px;background:#2EB67D;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">✉️</div>
+            <div>
+              <div style="font-size:16px;font-weight:800;color:#085041;">다이렉트 메시지</div>
+              <div style="font-size:12px;color:var(--text2);margin-top:2px;">사이드바 상단 · 앱 + 모바일</div>
+            </div>
+            <span style="margin-left:auto;font-size:11px;font-weight:700;padding:3px 10px;border-radius:100px;background:#eeedfe;color:#3c3489;">앱 + 모바일</span>
+          </div>
+          <div style="padding:22px 24px;">
+            <div style="font-size:14px;font-weight:700;margin-bottom:10px;">어떤 내용이 보이나요?</div>
+            <p style="font-size:13px;color:var(--text2);line-height:1.75;margin-bottom:16px;">나에게 직접 보낸 <b>1:1 DM과 그룹 DM</b>이 모두 여기 모여요. 읽지 않은 DM은 굵게 표시되고, 발신자 이름 옆에 빨간 숫자 뱃지가 붙어요.</p>
+            <div style="background:#faf8ff;border-radius:12px;padding:14px 16px;">
+              <div style="font-size:12px;font-weight:700;color:var(--text3);margin-bottom:8px;letter-spacing:0.05em;">📍 찾는 방법</div>
+              <div style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#085041;">
+                <span>사이드바</span>
+                <span style="color:var(--text3);">→</span>
+                <span>✉️ 다이렉트 메시지</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 멘션 & 반응 -->
+        <div id="panel-mention" class="r-panel" style="display:none;background:var(--surface);border:1px solid var(--border);border-radius:20px;overflow:hidden;">
+          <div style="background:#fef5e0;padding:20px 24px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:14px;">
+            <div style="width:44px;height:44px;border-radius:13px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:var(--aubergine);flex-shrink:0;">@</div>
+            <div>
+              <div style="font-size:16px;font-weight:800;color:#7c5200;">멘션 & 반응</div>
+              <div style="font-size:12px;color:var(--text2);margin-top:2px;">사이드바 상단 · 앱 + 모바일</div>
+            </div>
+            <span style="margin-left:auto;font-size:11px;font-weight:700;padding:3px 10px;border-radius:100px;background:#eeedfe;color:#3c3489;">앱 + 모바일</span>
+          </div>
+          <div style="padding:22px 24px;">
+            <div style="font-size:14px;font-weight:700;margin-bottom:10px;">어떤 내용이 보이나요?</div>
+            <p style="font-size:13px;color:var(--text2);line-height:1.75;margin-bottom:16px;">누군가 <b>@내이름</b>으로 나를 멘션한 메시지와, 내 글에 달린 <b>이모지 반응</b>만 골라서 보여줘요. 읽지 않은 항목이 있으면 사이드바 @ 아이콘에 <span style="background:#E01E5A;color:#fff;font-size:10px;padding:0 5px;border-radius:100px;">숫자</span> 뱃지가 붙어요.</p>
+            <div style="background:#fffbf0;border:1px solid #fde68a;border-radius:12px;padding:12px 16px;margin-bottom:12px;">
+              <div style="font-size:12px;font-weight:700;color:#7c5200;margin-bottom:4px;">💛 놓친 멘션 확인할 때 가장 유용해요</div>
+              <div style="font-size:12px;color:#9a6800;line-height:1.6;">채널이 많아도 내 이름이 불린 것만 여기서 한 번에 볼 수 있어요.</div>
+            </div>
+            <div style="background:#faf8ff;border-radius:12px;padding:14px 16px;">
+              <div style="font-size:12px;font-weight:700;color:var(--text3);margin-bottom:8px;letter-spacing:0.05em;">📍 찾는 방법</div>
+              <div style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#7c5200;">
+                <span>사이드바</span>
+                <span style="color:var(--text3);">→</span>
+                <span>@ 아이콘 클릭</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 스레드 -->
+        <div id="panel-thread" class="r-panel" style="display:none;background:var(--surface);border:1px solid var(--border);border-radius:20px;overflow:hidden;">
+          <div style="background:#e0f5fc;padding:20px 24px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:14px;">
+            <div style="width:44px;height:44px;border-radius:13px;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">↩️</div>
+            <div>
+              <div style="font-size:16px;font-weight:800;color:#0a6080;">스레드 모아보기</div>
+              <div style="font-size:12px;color:var(--text2);margin-top:2px;">사이드바 상단 · 앱 + 모바일</div>
+            </div>
+            <span style="margin-left:auto;font-size:11px;font-weight:700;padding:3px 10px;border-radius:100px;background:#eeedfe;color:#3c3489;">앱 + 모바일</span>
+          </div>
+          <div style="padding:22px 24px;">
+            <div style="font-size:14px;font-weight:700;margin-bottom:10px;">어떤 내용이 보이나요?</div>
+            <p style="font-size:13px;color:var(--text2);line-height:1.75;margin-bottom:16px;">내가 <b>답글을 달았거나 팔로우하는 스레드</b>에 새 답글이 올라오면 여기 모여요. 여러 채널에 흩어진 스레드 대화를 채널 이동 없이 한 번에 볼 수 있어요.</p>
+            <div style="background:#fffbf0;border:1px solid #fde68a;border-radius:12px;padding:12px 16px;margin-bottom:12px;">
+              <div style="font-size:12px;font-weight:700;color:#7c5200;margin-bottom:4px;">💛 스레드가 많은 팀이라면 필수예요</div>
+              <div style="font-size:12px;color:#9a6800;line-height:1.6;">스레드에 답글 달고 채널로 돌아와도, 여기서 이어지는 대화를 놓치지 않아요.</div>
+            </div>
+            <div style="background:#faf8ff;border-radius:12px;padding:14px 16px;">
+              <div style="font-size:12px;font-weight:700;color:var(--text3);margin-bottom:8px;letter-spacing:0.05em;">📍 찾는 방법</div>
+              <div style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#0a6080;">
+                <span>사이드바</span>
+                <span style="color:var(--text3);">→</span>
+                <span>↩️ 스레드 클릭</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 읽지 않은 메시지 -->
+        <div id="panel-unread" class="r-panel" style="display:none;background:var(--surface);border:1px solid var(--border);border-radius:20px;overflow:hidden;">
+          <div style="background:#e4f8f0;padding:20px 24px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:14px;">
+            <div style="width:44px;height:44px;border-radius:13px;background:var(--green);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:#fff;flex-shrink:0;">●</div>
+            <div>
+              <div style="font-size:16px;font-weight:800;color:#0b5c3a;">읽지 않은 메시지</div>
+              <div style="font-size:12px;color:var(--text2);margin-top:2px;">사이드바 상단 · 데스크탑 전용</div>
+            </div>
+            <span style="margin-left:auto;font-size:11px;font-weight:700;padding:3px 10px;border-radius:100px;background:#e0f5fc;color:#0a6080;">데스크탑</span>
+          </div>
+          <div style="padding:22px 24px;">
+            <div style="font-size:14px;font-weight:700;margin-bottom:10px;">어떤 내용이 보이나요?</div>
+            <p style="font-size:13px;color:var(--text2);line-height:1.75;margin-bottom:16px;">아직 읽지 않은 <b>모든 채널의 새 메시지</b>를 한 페이지에서 쭉 볼 수 있어요. 채널을 하나씩 열지 않아도 돼요. 채널 목록에서 <b>굵게 표시</b>된 이름도 읽지 않은 메시지가 있다는 신호예요.</p>
+            <div style="background:#faf8ff;border-radius:12px;padding:14px 16px;margin-bottom:10px;">
+              <div style="font-size:12px;font-weight:700;color:var(--text3);margin-bottom:8px;letter-spacing:0.05em;">📍 찾는 방법</div>
+              <div style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#0b5c3a;">
+                <span>사이드바 상단</span>
+                <span style="color:var(--text3);">→</span>
+                <span>읽지 않은 메시지 클릭</span>
+              </div>
+            </div>
+            <div style="background:#fde8ef;border-radius:10px;padding:10px 14px;">
+              <div style="font-size:12px;color:#8c0a30;line-height:1.6;">📱 모바일에서는 지원되지 않아요. 모바일은 <b>따라잡기</b> 기능을 대신 써보세요.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 요약 칩 -->
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;" class="reveal">
+      <div onclick="selectItem('home')" style="cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:7px 14px;border-radius:100px;background:#f0e8f0;color:var(--purple);border:1px solid #dfc8e2;">🏠 홈 탭</div>
+      <div onclick="selectItem('dm')" style="cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:7px 14px;border-radius:100px;background:#e1f5ee;color:#085041;border:1px solid #a8e4cc;">✉️ 다이렉트 메시지</div>
+      <div onclick="selectItem('mention')" style="cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:7px 14px;border-radius:100px;background:#fef5e0;color:#7c5200;border:1px solid #fde68a;">@ 멘션 & 반응</div>
+      <div onclick="selectItem('thread')" style="cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:7px 14px;border-radius:100px;background:#e0f5fc;color:#0a6080;border:1px solid #b8d8f8;">↩️ 스레드</div>
+      <div onclick="selectItem('unread')" style="cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:7px 14px;border-radius:100px;background:#e4f8f0;color:#0b5c3a;border:1px solid #a8e4cc;">● 읽지 않은 메시지</div>
+    </div>
+
+  </div>
+
+
+</div><!-- /wrapper -->
+
+<footer>
+  <p>우리 팀 <strong>Slack 온보딩 가이드</strong> &nbsp;·&nbsp; 내용이 바뀌면 언제든 수정하세요<br>
+  <span style="font-size:11px;opacity:.6;">기본 기능 · 알림 규칙 · 최신 내용 보기 · 섹션 구성</span></p>
+</footer>
+
+<script>
+/* Recents interactive sidebar */
+function selectItem(id) {
+  // 패널 전환
+  document.querySelectorAll('.r-panel').forEach(p => p.style.display = 'none');
+  const target = document.getElementById('panel-' + id);
+  if (target) target.style.display = 'block';
+
+  // 사이드바 하이라이트
+  document.querySelectorAll('.sb-item').forEach(el => {
+    el.style.background = 'transparent';
+    el.querySelectorAll('span').forEach(s => { if(!s.classList.contains('s-badge') && s.style.background !== 'rgb(224, 30, 90)') s.style.color = 'rgba(255,255,255,0.75)'; });
+  });
+  const active = document.getElementById('sb-' + id);
+  if (active) {
+    active.style.background = 'rgba(255,255,255,0.18)';
+    active.querySelectorAll('span').forEach(s => { if(s.tagName === 'SPAN' && !s.style.background?.includes('E01E5A')) s.style.color = '#fff'; });
+  }
+}
+
+/* NAV active on scroll */
+const chapters = document.querySelectorAll('.chapter');
+const navLinks = document.querySelectorAll('.nav-link');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const link = document.querySelector(`.nav-link[href="#${e.target.id}"]`);
+      if (link) link.classList.add('active');
+    }
+  });
+}, { rootMargin: '-30% 0px -60% 0px' });
+chapters.forEach(c => obs.observe(c));
+
+/* Scroll reveal */
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      revealObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+</script>
+</body>
+</html>
